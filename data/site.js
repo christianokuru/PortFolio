@@ -7,16 +7,15 @@ export const SITE_URL = (
 ).replace(/\/$/, "");
 
 export const SITE_DESCRIPTION =
-  "Okuru Christian is a full-stack web developer in Lagos, Nigeria, building fast, mobile-first websites and online stores end to end with React, Next.js, Vue, Nuxt, Node.js and PostgreSQL.";
+  "Okuru Christian is a frontend developer in Lagos, Nigeria, building fast, mobile-first web apps and online stores with React, Next.js, Vue and Nuxt, using an AI-assisted workflow.";
 
 export const PERSON = {
   name: "Okuru Christian",
-  role: "Full-Stack Web Developer",
+  role: "Frontend Developer",
   email: "okuruchristian@gmail.com",
   phone: "+234 905 995 2426",
   phoneHref: "tel:+2349059952426",
   location: "Lagos, Nigeria",
-  address: "#21 Pipeline Road, Baruwa, Gate Bus Stop. Ipaja, Lagos.",
   cvPath: "/FRONTEND - OKURU CHRISTIAN.pdf",
 };
 
@@ -46,7 +45,6 @@ export const TECH_DOTS = {
   Lenis: "#ff98a2",
   Figma: "#f24e1e",
   Shadcn: "#7c3aed",
-  ShadCn: "#7c3aed",
   "Shadcn-Vue": "#7c3aed",
   "Sanity.io": "#f03e2f",
   CSS: "#2965f1",
@@ -54,7 +52,6 @@ export const TECH_DOTS = {
   CSS3: "#2965f1",
   JavaScript: "#e6c400",
   Git: "#f05032",
-  Postgres: "#336791",
   PostgreSQL: "#336791",
   "Node.js": "#5fa04e",
   Paystack: "#0ba4db",

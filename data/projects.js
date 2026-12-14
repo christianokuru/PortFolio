@@ -9,8 +9,9 @@ export const projects = [
       "A full online ordering store for Massive Barbeque, a fire-grilled BBQ spot in Lagos. Customers order catfish, croaker, chicken and turkey, pay with Paystack, and watch their order update live from the grill to their door, with phone alerts. The owner runs orders, stock, coupons and repeat-customer insights from a custom admin dashboard.",
     links: {
       live: "https://www.massivebarbeque.com/",
+      code: "https://github.com/christianokuru/Mr-Massive-Barbeque",
     },
-    stack: ["Next.js", "Tailwind", "Postgres", "Paystack"],
+    stack: ["Next.js", "Tailwind", "PostgreSQL", "Paystack"],
     category: "Restaurant Ordering & E-commerce",
   },
   {
@@ -23,6 +24,7 @@ export const projects = [
       "An online store for Perferm, a Lagos house of Arabian and niche luxury perfumes. Shop by collection or scent family, browse rich product pages and gift edits, with delivery across all 36 states of Nigeria.",
     links: {
       live: "https://perferm.vercel.app/",
+      code: "https://github.com/christianokuru/Perferm",
     },
     stack: ["Next.js", "Tailwind", "Lenis"],
     category: "Luxury Perfume E-commerce",
@@ -37,21 +39,10 @@ export const projects = [
       "A landing page for Ochre, a back office for independent studios that handles proposals, contracts and invoices in one place. Soft sunset gradients, live-feeling UI cards and an interactive proposal demo.",
     links: {
       live: "https://ochre-rose.vercel.app/",
+      code: "https://github.com/christianokuru/Ochre",
     },
     stack: ["Next.js", "Tailwind"],
     category: "SaaS Landing Page",
-  },
-  {
-    id: 1,
-    image: "/projects/kylva.png",
-    title: "Kylva",
-    description:
-      "A portfolio website that showcases Beauty and Cosmetics E-commerce websites to clients.",
-    links: {
-      live: "https://kylva.com/",
-    },
-    stack: ["Nuxt.js", "Shadcn-Vue", "Tailwind"],
-    category: "Beauty and Cosmetics E-commerce",
   },
   {
     id: 2,
@@ -61,8 +52,9 @@ export const projects = [
       "A 3D Product Visualization website that showcases Photorealistic 3D models of products.",
     links: {
       live: "https://3d-product-vizualization.vercel.app/",
+      code: "https://github.com/christianokuru/3D-Product-Vizualization",
     },
-    stack: ["Next.js", "ShadCn", "Tailwind"],
+    stack: ["Next.js", "Shadcn", "Tailwind"],
     category: "3D Product Visualization",
   },
   {
@@ -70,9 +62,10 @@ export const projects = [
     image: "/projects/oats-collection.png",
     title: "Oats Collection",
     description:
-      "We believe in the power of oats—a timeless ingredient celebrated for its soothing, protective, and restorative properties. Each product is carefully formulated to deliver visible results while respecting your skin's natural balance.",
+      "A mobile-first storefront for Oats Collection, a skincare brand built around oats. Product listings, product pages and a clean shopping flow, built with Nuxt and Vue.",
     links: {
       live: "https://oats-collections.vercel.app/",
+      code: "https://github.com/christianokuru/Oats-Collections",
     },
     stack: ["Nuxt.js", "Vue.js", "Tailwind"],
     category: "Skincare",
@@ -85,6 +78,7 @@ export const projects = [
       "A modern clothing e-commerce store offering trendy, high-quality fashion with a seamless shopping experience and stylish designs for every occasion.",
     links: {
       live: "https://hours-store.vercel.app/",
+      code: "https://github.com/christianokuru/Hours-Ecommerce",
     },
     stack: ["Nuxt.js", "Vue.js", "Tailwind", "Figma"],
     category: "Clothing E-commerce Store",
@@ -97,9 +91,10 @@ export const projects = [
       "Funiro is a sleek furniture site where style meets simplicity, offering modern pieces to make your space feel like home.",
     links: {
       live: "https://funiro-zeta.vercel.app/",
+      code: "https://github.com/christianokuru/Funiro",
     },
     stack: ["Vue.js", "Tailwind", "Figma"],
-    category: "Funiture E-commerce Store",
+    category: "Furniture E-commerce Store",
   },
   {
     id: 8,
@@ -109,6 +104,7 @@ export const projects = [
       "Crypgo is a sleek landing page for crypto enthusiasts, designed to showcase digital assets, market trends, and the future of decentralized finance in one place.",
     links: {
       live: "https://crypgo.vercel.app/",
+      code: "https://github.com/christianokuru/CryptGo",
     },
     stack: ["Vue.js", "Tailwind", "Figma"],
     category: "Cryptocurrency",
@@ -133,6 +129,7 @@ export const projects = [
       "This is my personal portfolio site showcasing my work and skills with modern design principles and smooth animations.",
     links: {
       live: "https://okuru-christian.vercel.app",
+      code: "https://github.com/christianokuru/PortFolio",
     },
     stack: ["Next.js", "Tailwind", "Shadcn"],
     category: "Portfolio",

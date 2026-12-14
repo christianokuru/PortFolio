@@ -8,7 +8,7 @@ type Project = {
   height?: number;
   title: string;
   description: string;
-  links: { live: string };
+  links: { live: string; code?: string };
   stack: string[];
   category: string;
 };
@@ -55,6 +55,16 @@ export default function ProjectRow({ project, index }: { project: Project; index
             >
               <ArrowIcon /> Visit site
             </a>
+            {project.links.code && (
+              <a
+                href={project.links.code}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="pill pill-soft pill-lg"
+              >
+                <ArrowIcon /> View code
+              </a>
+            )}
           </div>
         </div>
       </div>

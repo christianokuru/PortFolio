@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   creator: PERSON.name,
   keywords: [
     "Okuru Christian",
-    "full-stack developer",
+    "frontend developer",
     "front-end developer",
     "Node.js developer",
     "web developer Lagos",
@@ -83,7 +83,7 @@ const jsonLd = {
         addressLocality: "Lagos",
         addressCountry: "NG",
       },
-      knowsAbout: ["Web development", "Full-stack development", "Front-end development", "Back-end development", ...SKILLS],
+      knowsAbout: ["Web development", "Front-end development", "Back-end development", ...SKILLS],
       sameAs: SOCIALS.filter((s) => !s.href.startsWith("https://wa.me")).map((s) => s.href),
     },
     {

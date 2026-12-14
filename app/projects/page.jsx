@@ -56,7 +56,7 @@ export default function Projects() {
 
       <div className="flex justify-center pt-6">
         <Link href="/contact" className="pill pill-dark pill-lg">
-          Start a project
+          Get in touch
         </Link>
       </div>
     </section>

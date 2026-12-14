@@ -11,7 +11,7 @@ export default function Footer() {
           Okuru
           <span className="relative mx-2 inline-block h-[0.62em] w-[0.9em] translate-y-[0.04em] overflow-hidden align-baseline lg:mx-4">
             <Image
-              src="/projects/kylva.png"
+              src="/projects/perferm.png"
               alt=""
               fill
               sizes="140px"
@@ -27,7 +27,7 @@ export default function Footer() {
         </p>
         <div className="mt-5 flex justify-center gap-2">
           <Link href="/contact" className="pill pill-dark pill-lg">
-            Start a project
+            Get in touch
           </Link>
           <a href={`mailto:${PERSON.email}`} className="pill pill-soft pill-lg">
             Email me
@@ -52,11 +52,7 @@ export default function Footer() {
           ))}
         </div>
         <p className="t-small text-center">
-          Based in Lagos, working with clients worldwide. Founder of{" "}
-          <a href="https://kylva.com" target="_blank" rel="noopener" className="underline underline-offset-4">
-            Kylva
-          </a>
-          , custom online stores for fashion and beauty brands.
+          Based in Lagos. Open to remote frontend roles and freelance work.
         </p>
         <a href={PERSON.cvPath} download className="pill pill-line">
           Download CV <span aria-hidden="true">+</span>

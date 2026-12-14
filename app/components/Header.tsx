@@ -89,7 +89,7 @@ export default function Header() {
             <Availability />
             <ThemeToggle />
             <Link href="/contact" className="pill pill-dark">
-              Start a project
+              Get in touch
             </Link>
           </div>
         </div>
@@ -137,7 +137,7 @@ export default function Header() {
           <Availability />
           <div className="mt-4 flex flex-wrap gap-2">
             <Link href="/contact" className="pill pill-dark pill-lg">
-              Start a project
+              Get in touch
             </Link>
             <a href={PERSON.cvPath} download className="pill pill-soft pill-lg">
               Download CV

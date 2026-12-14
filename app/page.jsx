@@ -10,7 +10,7 @@ import Faq from "./components/Faq";
 const COLLAGE = [
   { id: 13, w: "w-[240px] lg:w-[420px]", h: "h-[170px] lg:h-[290px]" },
   { id: 12, w: "w-[230px] lg:w-[400px]", h: "h-[175px] lg:h-[300px]" },
-  { id: 1, w: "w-[260px] lg:w-[420px]", h: "h-[150px] lg:h-[250px]" },
+  { id: 7, w: "w-[260px] lg:w-[420px]", h: "h-[150px] lg:h-[250px]" },
   { id: 2, w: "w-[280px] lg:w-[470px]", h: "h-[140px] lg:h-[230px]" },
   { id: 14, w: "w-[210px] lg:w-[340px]", h: "h-[175px] lg:h-[290px]" },
   { id: 3, w: "w-[250px] lg:w-[400px]", h: "h-[155px] lg:h-[260px]" },
@@ -18,7 +18,7 @@ const COLLAGE = [
   { id: 5, w: "w-[260px] lg:w-[430px]", h: "h-[150px] lg:h-[240px]" },
 ];
 
-const PROOF = ["Perferm", "Ochre", "Kylva", "BernodeHub", "Oats Collection", "Massive Barbeque"];
+const PROOF = ["Perferm", "Ochre", "BernodeHub", "Oats Collection", "Massive Barbeque"];
 
 const PROMISES = [
   { label: "Mobile first", rot: "-rotate-[6deg]" },
@@ -50,22 +50,22 @@ const REASONS = [
 const byId = (id) => projects.find((p) => p.id === id);
 
 export default function Home() {
-  const featured = [14, 13, 12, 1, 2, 3].map(byId).filter(Boolean);
+  const featured = [14, 13, 12, 3, 5, 2].map(byId).filter(Boolean);
 
   return (
     <>
       {/* ---------- Hero ---------- */}
       <section className="wrap pt-10 md:pt-16 lg:pt-20">
         <h1 className="t-hero max-w-[15ch]">
-          Websites that look sharp, load fast and turn{" "}
-          <span className="t-sans-splice">visitors</span> into{" "}
-          <span className="t-italic">clients.</span>
+          Frontend developer building fast,{" "}
+          <span className="t-sans-splice">mobile-first</span> web{" "}
+          <span className="t-italic">apps.</span>
         </h1>
 
         <p className="t-body mt-5 max-w-[44ch] lg:mt-6">
-          I’m {PERSON.name}, a full-stack developer. I build websites and online stores
-          end to end — fast, mobile-first pages plus the payments, databases and admin
-          dashboards behind them.
+          I’m {PERSON.name}, a frontend developer working in React/Next.js and Vue/Nuxt.
+          I use AI coding tools like Claude Code every day to ship faster, and I review
+          every line before it goes live. Open to remote frontend roles and freelance work.
         </p>
 
         <div className="mt-5 flex flex-wrap gap-1.5 lg:mt-6">
@@ -75,8 +75,8 @@ export default function Home() {
         </div>
 
         <div className="mt-7 flex flex-wrap gap-2 lg:mt-9">
-          <Link href="/contact" className="pill pill-dark pill-lg">
-            Start a project
+          <Link href="/projects" className="pill pill-dark pill-lg">
+            See my work
           </Link>
           <a href={PERSON.cvPath} download className="pill pill-soft pill-lg">
             Download CV
@@ -240,7 +240,7 @@ export default function Home() {
               The things people usually ask before we work together.
             </p>
             <Link href="/contact" className="pill pill-dark pill-lg mt-5">
-              Start a project
+              Get in touch
             </Link>
           </div>
           <Faq items={FAQ} />

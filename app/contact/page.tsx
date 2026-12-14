@@ -65,7 +65,7 @@ export default function Contact() {
   const details = [
     { label: "Email", value: PERSON.email, href: `mailto:${PERSON.email}` },
     { label: "Phone", value: PERSON.phone, href: PERSON.phoneHref },
-    { label: "Address", value: PERSON.address },
+    { label: "Location", value: PERSON.location },
   ];
 
   return (
