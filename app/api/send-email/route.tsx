@@ -1,9 +1,12 @@
 // app/api/send-email/route.tsx
-// Contact form: validates input, filters bots, limits requests per IP, then emails me via Gmail.
+// Contact form: validates input, filters bots, limits requests per IP, then emails me via Resend.
 import { NextResponse } from "next/server";
-import nodemailer from "nodemailer";
+import { PERSON } from "@/data/site";
 
 export const runtime = "nodejs";
+
+// Sender on the domain verified in Resend; override with RESEND_FROM if needed
+const DEFAULT_FROM = "Portfolio <portfolio@mail.kylva.com>";
 
 const MAX_BODY_BYTES = 20_000;
 const RATE_LIMIT = 5; // messages per IP...
@@ -91,24 +94,29 @@ export async function POST(request: Request) {
     return fail(400, "Please check the form and try again");
   }
 
-  const user = process.env.GMAIL_USER;
-  const pass = process.env.GMAIL_PASS;
-  if (!user || !pass) {
-    console.error("Contact form: GMAIL_USER or GMAIL_PASS is not set");
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    console.error("Contact form: RESEND_API_KEY is not set");
     return fail(500, "Email is not set up");
   }
 
-  const transporter = nodemailer.createTransport({ service: "gmail", auth: { user, pass } });
-
   try {
-    await transporter.sendMail({
-      // Send from my own account (Gmail rejects or rewrites other senders); reply goes to the visitor
-      from: { name: "Portfolio contact form", address: user },
-      to: user,
-      replyTo: { name: `${name} ${lastName}`, address: email },
-      subject: `New contact request from ${name} ${lastName}`,
-      text: `Name: ${name} ${lastName}\nEmail: ${email}\nPhone: ${phone || "-"}\n\nMessage:\n${message}`,
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from: process.env.RESEND_FROM || DEFAULT_FROM,
+        to: [process.env.CONTACT_EMAIL || PERSON.email],
+        // Hitting Reply in my inbox goes straight to the visitor
+        reply_to: `${`${name} ${lastName}`.replace(/[<>"\\,;]/g, "")} <${email}>`,
+        subject: `New contact request from ${name} ${lastName}`,
+        text: `Name: ${name} ${lastName}\nEmail: ${email}\nPhone: ${phone || "-"}\n\nMessage:\n${message}`,
+      }),
     });
+    if (!res.ok) {
+      console.error("Resend error:", res.status, await res.text());
+      return fail(502, "Failed to send email");
+    }
     return NextResponse.json({ message: "Email sent successfully" });
   } catch (error) {
     console.error("Error sending email:", error);
