@@ -16,7 +16,7 @@ export const PERSON = {
   phone: "+234 905 995 2426",
   phoneHref: "tel:+2349059952426",
   location: "Lagos, Nigeria",
-  cvPath: "/Okuru-Christian-CV.pdf",
+  cvPath: "/FRONTEND - OKURU CHRISTIAN.pdf",
 };
 
 export const NAV = [
