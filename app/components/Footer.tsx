@@ -52,7 +52,7 @@ export default function Footer() {
           ))}
         </div>
         <p className="t-small text-center">
-          Based in Lagos. Open to remote frontend roles and freelance work.
+          Based in Lagos. Open to remote roles and freelance work.
         </p>
         <a href={PERSON.cvPath} download className="pill pill-line">
           Download CV <span aria-hidden="true">+</span>

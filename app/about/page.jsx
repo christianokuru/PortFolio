@@ -6,7 +6,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "About",
   description:
-    "About Okuru Christian: frontend developer in Lagos with a B.Eng in Electrical & Electronics Engineering. Skills, experience and contact details.",
+    "About Okuru Christian: frontend-focused full-stack developer in Lagos with a B.Eng in Electrical & Electronics Engineering. Skills, experience and contact details.",
   path: "/about",
 });
 

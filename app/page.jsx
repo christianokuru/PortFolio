@@ -57,15 +57,16 @@ export default function Home() {
       {/* ---------- Hero ---------- */}
       <section className="wrap pt-10 md:pt-16 lg:pt-20">
         <h1 className="t-hero max-w-[15ch]">
-          Frontend developer building fast,{" "}
+          Full-stack developer building fast,{" "}
           <span className="t-sans-splice">mobile-first</span> web{" "}
           <span className="t-italic">apps.</span>
         </h1>
 
         <p className="t-body mt-5 max-w-[44ch] lg:mt-6">
-          I’m {PERSON.name}, a frontend developer working in React/Next.js and Vue/Nuxt.
-          I use AI coding tools like Claude Code every day to ship faster, and I review
-          every line before it goes live. Open to remote frontend roles and freelance work.
+          I’m {PERSON.name}, a frontend-focused full-stack developer. I build polished
+          React/Next.js and Vue/Nuxt frontends, backed by PostgreSQL, auth and payments.
+          I use AI coding tools like Claude Code every day and review every line before it
+          goes live. Open to remote roles and freelance work.
         </p>
 
         <div className="mt-5 flex flex-wrap gap-1.5 lg:mt-6">

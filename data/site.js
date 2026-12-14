@@ -7,11 +7,11 @@ export const SITE_URL = (
 ).replace(/\/$/, "");
 
 export const SITE_DESCRIPTION =
-  "Okuru Christian is a frontend developer in Lagos, Nigeria, building fast, mobile-first web apps and online stores with React, Next.js, Vue and Nuxt, using an AI-assisted workflow.";
+  "Okuru Christian is a frontend-focused full-stack developer in Lagos, Nigeria, building fast, mobile-first web apps and online stores with React, Next.js, Vue, Nuxt, PostgreSQL and Paystack, using an AI-assisted workflow.";
 
 export const PERSON = {
   name: "Okuru Christian",
-  role: "Frontend Developer",
+  role: "Full-Stack Developer",
   email: "okuruchristian@gmail.com",
   phone: "+234 905 995 2426",
   phoneHref: "tel:+2349059952426",
@@ -55,9 +55,13 @@ export const TECH_DOTS = {
   PostgreSQL: "#336791",
   "Node.js": "#5fa04e",
   Paystack: "#0ba4db",
+  TypeScript: "#3178c6",
+  "Better Auth": "#111111",
+  "Drizzle ORM": "#c5f74f",
+  Neon: "#00e599",
 };
 
-export const CORE_STACK = ["Next.js", "React", "Vue.js", "Nuxt.js", "Node.js", "PostgreSQL", "Tailwind CSS", "GSAP"];
+export const CORE_STACK = ["Next.js", "React", "Vue.js", "Nuxt.js", "TypeScript", "PostgreSQL", "Better Auth", "Paystack", "Tailwind CSS"];
 
 export const SKILLS = [
   "HTML5",
@@ -68,14 +72,18 @@ export const SKILLS = [
   "Vue.js",
   "Nuxt.js",
   "Tailwind CSS",
+  "TypeScript",
   "Node.js",
   "PostgreSQL",
+  "Drizzle ORM",
+  "Better Auth",
+  "Paystack",
   "Git",
 ];
 
 export const EXPERIENCE = [
   {
-    role: "Freelance Frontend Developer",
+    role: "Freelance Full-Stack Developer",
     place: "Remote",
     dates: "2024 – Present",
     type: "Freelance",

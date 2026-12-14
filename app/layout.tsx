@@ -35,6 +35,7 @@ export const metadata: Metadata = {
   creator: PERSON.name,
   keywords: [
     "Okuru Christian",
+    "full-stack developer",
     "frontend developer",
     "front-end developer",
     "Node.js developer",
