@@ -10,15 +10,15 @@ import Faq from "./components/Faq";
 const COLLAGE = [
   { id: 13, w: "w-[240px] lg:w-[420px]", h: "h-[170px] lg:h-[290px]" },
   { id: 12, w: "w-[230px] lg:w-[400px]", h: "h-[175px] lg:h-[300px]" },
-  { id: 7, w: "w-[260px] lg:w-[420px]", h: "h-[150px] lg:h-[250px]" },
+  { id: 15, w: "w-[260px] lg:w-[420px]", h: "h-[150px] lg:h-[250px]" },
   { id: 2, w: "w-[280px] lg:w-[470px]", h: "h-[140px] lg:h-[230px]" },
   { id: 14, w: "w-[210px] lg:w-[340px]", h: "h-[175px] lg:h-[290px]" },
   { id: 3, w: "w-[250px] lg:w-[400px]", h: "h-[155px] lg:h-[260px]" },
-  { id: 8, w: "w-[200px] lg:w-[320px]", h: "h-[185px] lg:h-[300px]" },
-  { id: 5, w: "w-[260px] lg:w-[430px]", h: "h-[150px] lg:h-[240px]" },
+  { id: 16, w: "w-[200px] lg:w-[320px]", h: "h-[185px] lg:h-[300px]" },
+  { id: 17, w: "w-[260px] lg:w-[430px]", h: "h-[150px] lg:h-[240px]" },
 ];
 
-const PROOF = ["Perferm", "Ochre", "BernodeHub", "Oats Collection", "Massive Barbeque"];
+const PROOF = ["Evéra", "Ringler", "Melaré", "Perferm", "Ochre", "BernodeHub", "Oats Collection", "Massive Barbeque"];
 
 const PROMISES = [
   { label: "Mobile first", rot: "-rotate-[6deg]" },
@@ -50,7 +50,7 @@ const REASONS = [
 const byId = (id) => projects.find((p) => p.id === id);
 
 export default function Home() {
-  const featured = [14, 13, 12, 3, 5, 2].map(byId).filter(Boolean);
+  const featured = [14, 15, 16, 17, 13, 12].map(byId).filter(Boolean);
 
   return (
     <>

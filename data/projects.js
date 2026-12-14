@@ -15,6 +15,51 @@ export const projects = [
     category: "Restaurant Ordering & E-commerce",
   },
   {
+    id: 15,
+    image: "/projects/evera.webp",
+    width: 1440,
+    height: 651,
+    title: "Evéra",
+    description:
+      "A skincare store for melanin-rich skin. Shop by skin concern, take a skin quiz and buy routine sets with Paystack checkout in naira. Customer accounts with Better Auth, data in Neon Postgres through Drizzle ORM and order emails through Resend, deployed on Cloudflare Workers. Lighthouse mobile performance: 99.",
+    links: {
+      live: "https://evera.okuruchristian.workers.dev/",
+      code: "https://github.com/christianokuru/Evera",
+    },
+    stack: ["Next.js", "PostgreSQL", "Drizzle ORM", "Better Auth", "Paystack"],
+    category: "Full-Stack Skincare E-commerce",
+  },
+  {
+    id: 16,
+    image: "/projects/ringler.webp",
+    width: 1440,
+    height: 560,
+    title: "Ringler",
+    description:
+      "An engagement ring store for lab-grown diamonds, with a ring builder for metal, stone size and ring size. Built in Nuxt with Nuxt UI, customer accounts with Better Auth and data in Neon Postgres through Drizzle ORM, deployed on Cloudflare Workers. Lighthouse mobile performance: 96.",
+    links: {
+      live: "https://ringler.okuruchristian.workers.dev/",
+      code: "https://github.com/christianokuru/Rangler",
+    },
+    stack: ["Nuxt.js", "Nuxt UI", "PostgreSQL", "Drizzle ORM", "Better Auth"],
+    category: "Full-Stack Jewellery E-commerce",
+  },
+  {
+    id: 17,
+    image: "/projects/melare.webp",
+    width: 1440,
+    height: 600,
+    title: "Melaré",
+    description:
+      "A skincare store with a quiz that builds each shopper a routine, naira and dollar pricing, and checkout through Paystack or Flutterwave. Customer accounts with Better Auth and data in Neon Postgres through Drizzle ORM. Lighthouse mobile performance: 100.",
+    links: {
+      live: "https://melare.vercel.app/",
+      code: "https://github.com/christianokuru/Melare",
+    },
+    stack: ["Next.js", "PostgreSQL", "Drizzle ORM", "Better Auth", "Paystack"],
+    category: "Full-Stack Skincare E-commerce",
+  },
+  {
     id: 13,
     image: "/projects/perferm.png",
     width: 1440,
