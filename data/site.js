@@ -75,9 +75,15 @@ export const SKILLS = [
 
 export const EXPERIENCE = [
   {
+    role: "Freelance Frontend Developer",
+    place: "Remote",
+    dates: "2024 – Present",
+    type: "Freelance",
+  },
+  {
     role: "Front-End Developer",
     place: "BernodeHub, Calabar",
-    dates: "Nov 2024 – Present",
+    dates: "Nov 2024 – Nov 2025",
     type: "Full time",
   },
   {

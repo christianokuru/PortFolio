@@ -38,7 +38,7 @@ const REASONS = [
     text: "I turn Figma files into responsive pages that match the design closely.",
   },
   {
-    title: "4+ years, 10+ websites.",
+    title: "10+ websites shipped.",
     text: "Online stores, SaaS and brand sites, landing pages and more.",
   },
   {
@@ -116,7 +116,7 @@ export default function Home() {
       {/* ---------- Proof row ---------- */}
       <section className="wrap section text-center">
         <p className="t-small mx-auto max-w-[36ch] md:max-w-none">
-          4+ years and 10+ websites for stores, startups and creative brands.
+          10+ websites shipped for stores, startups and creative brands.
         </p>
         <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 lg:mt-8 lg:gap-x-16">
           {PROOF.map((name, i) => (

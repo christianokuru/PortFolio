@@ -6,14 +6,14 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "About",
   description:
-    "About Okuru Christian: full-stack developer in Lagos with 4+ years of experience and a B.Eng in Electrical & Electronics Engineering. Skills, experience and contact details.",
+    "About Okuru Christian: frontend developer in Lagos with a B.Eng in Electrical & Electronics Engineering. Skills, experience and contact details.",
   path: "/about",
 });
 
 const INFO = [
   { label: "Name", value: PERSON.name },
   { label: "Role", value: PERSON.role },
-  { label: "Experience", value: "4+ years" },
+  { label: "Experience", value: "Since 2024" },
   { label: "Based in", value: PERSON.location },
   { label: "Nationality", value: "Nigerian" },
   { label: "Language", value: "English" },
