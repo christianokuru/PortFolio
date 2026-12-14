@@ -2,6 +2,7 @@
 // Contact form: validates input, filters bots, limits requests per IP, then emails me via Resend.
 import { NextResponse } from "next/server";
 import { PERSON } from "@/data/site";
+import { contactEmail } from "@/lib/contactEmail";
 
 export const runtime = "nodejs";
 
@@ -100,6 +101,8 @@ export async function POST(request: Request) {
     return fail(500, "Email is not set up");
   }
 
+  const mail = contactEmail({ name, lastName, email, phone, message });
+
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -109,8 +112,9 @@ export async function POST(request: Request) {
         to: [process.env.CONTACT_EMAIL || PERSON.email],
         // Hitting Reply in my inbox goes straight to the visitor
         reply_to: `${`${name} ${lastName}`.replace(/[<>"\\,;]/g, "")} <${email}>`,
-        subject: `New contact request from ${name} ${lastName}`,
-        text: `Name: ${name} ${lastName}\nEmail: ${email}\nPhone: ${phone || "-"}\n\nMessage:\n${message}`,
+        subject: mail.subject,
+        html: mail.html,
+        text: mail.text,
       }),
     });
     if (!res.ok) {
