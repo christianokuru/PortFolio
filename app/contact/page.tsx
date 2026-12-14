@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useRef, useState } from "react";
 import { PERSON } from "@/data/site";
 import Availability from "../components/Availability";
 
@@ -10,7 +10,7 @@ const EMPTY = {
   email: "",
   phone: "",
   message: "",
-  countryCode: "+234",
+  company: "", // honeypot: hidden from people, bots fill it
 };
 
 const field =
@@ -21,6 +21,7 @@ export default function Contact() {
   const [emailError, setEmailError] = useState("");
   const [status, setStatus] = useState<{ ok: boolean; text: string } | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const startedAt = useRef(Date.now());
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -47,11 +48,14 @@ export default function Contact() {
       const response = await fetch("/api/send-email", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, elapsed: Date.now() - startedAt.current }),
       });
       if (response.ok) {
         setStatus({ ok: true, text: "Message sent. I’ll get back to you soon." });
         setFormData(EMPTY);
+        startedAt.current = Date.now();
+      } else if (response.status === 429) {
+        setStatus({ ok: false, text: "Too many messages. Please try again in a few minutes." });
       } else {
         setStatus({ ok: false, text: "Failed to send message. Please try again." });
       }
@@ -103,7 +107,7 @@ export default function Contact() {
           </dl>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-3 lg:pt-8" noValidate={false}>
+        <form onSubmit={handleSubmit} className="relative space-y-3 lg:pt-8" noValidate={false}>
           <div className="grid grid-cols-2 gap-3">
             <label className="sr-only" htmlFor="name">First name</label>
             <input
@@ -111,6 +115,7 @@ export default function Contact() {
               className={field}
               placeholder="First name"
               name="name"
+              maxLength={60}
               value={formData.name}
               onChange={handleInputChange}
               required
@@ -121,6 +126,7 @@ export default function Contact() {
               className={field}
               placeholder="Last name"
               name="lastName"
+              maxLength={60}
               value={formData.lastName}
               onChange={handleInputChange}
               required
@@ -132,6 +138,7 @@ export default function Contact() {
             className={field}
             placeholder="Email"
             name="email"
+            maxLength={200}
             type="email"
             value={formData.email}
             onChange={handleInputChange}
@@ -144,18 +151,31 @@ export default function Contact() {
             className={field}
             placeholder="Phone number"
             name="phone"
+            maxLength={25}
             type="tel"
             pattern="[0-9+ ]*"
             value={formData.phone}
             onChange={handleInputChange}
             required
           />
+          <div className="absolute -left-[9999px]" aria-hidden="true">
+            <label htmlFor="company">Company</label>
+            <input
+              id="company"
+              name="company"
+              tabIndex={-1}
+              autoComplete="off"
+              value={formData.company}
+              onChange={handleInputChange}
+            />
+          </div>
           <label className="sr-only" htmlFor="message">Message</label>
           <textarea
             id="message"
             className={`${field} h-44 resize-none lg:h-60`}
             placeholder="Tell me about your project…"
             name="message"
+            maxLength={5000}
             value={formData.message}
             onChange={handleInputChange}
             required

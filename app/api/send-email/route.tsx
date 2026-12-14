@@ -1,41 +1,117 @@
-// app/api/send-email/route.ts
+// app/api/send-email/route.tsx
+// Contact form: validates input, filters bots, limits requests per IP, then emails me via Gmail.
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
-export async function POST(request: Request) {
-  const { name, lastName, email, phone, message } = await request.json();
+export const runtime = "nodejs";
 
-  // Create a transporter object using your Gmail credentials
-  const transporter = nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-      user: process.env.GMAIL_USER, // Your Gmail address
-      pass: process.env.GMAIL_PASS, // Your Gmail password or app-specific password
-    },
-  });
+const MAX_BODY_BYTES = 20_000;
+const RATE_LIMIT = 5; // messages per IP...
+const RATE_WINDOW_MS = 10 * 60 * 1000; // ...per 10 minutes
+const MIN_FILL_MS = 3000; // humans take longer than this to fill the form
 
-  // Email content
-  const mailOptions = {
-    from: email,
-    to: process.env.GMAIL_USER, // Your Gmail account
-    subject: `New contact request from ${name} ${lastName}`,
-    text: `Name: ${name} ${lastName}\nEmail: ${email}\nPhone: ${phone}\n\nMessage:\n${message}`,
-  };
+// Best-effort, per server instance. Stops simple floods; a captcha would stop the rest.
+const hits = new Map<string, number[]>();
 
-  try {
-    // Send the email
-    await transporter.sendMail(mailOptions);
-    return NextResponse.json(
-      { message: "Email sent successfully" },
-      { status: 200 }
-    );
-  } catch (error) {
-    console.error("Error sending email:", error);
-    return NextResponse.json(
-      { message: "Failed to send email" },
-      { status: 500 }
-    );
+function tooManyRequests(ip: string) {
+  const now = Date.now();
+  const recent = (hits.get(ip) || []).filter((t) => now - t < RATE_WINDOW_MS);
+  recent.push(now);
+  hits.set(ip, recent);
+  if (hits.size > 1000) {
+    // Drop only stale entries so a flood of fake IPs can't reset everyone's limit
+    hits.forEach((times, key) => {
+      if (!times.some((t) => now - t < RATE_WINDOW_MS)) hits.delete(key);
+    });
   }
+  return recent.length > RATE_LIMIT;
 }
 
-// \nService: ${service}
+function clientIp(request: Request) {
+  // Vercel sets x-real-ip itself; the first x-forwarded-for entry is the fallback
+  return (
+    request.headers.get("x-real-ip") ||
+    request.headers.get("x-forwarded-for")?.split(",")[0].trim() ||
+    "unknown"
+  );
+}
+
+/** Trimmed single-line text (no line breaks, so it can't inject email headers). */
+const line = (v: unknown, max: number) =>
+  typeof v === "string" ? v.replace(/[\r\n]+/g, " ").trim().slice(0, max) : "";
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const PHONE_RE = /^[0-9+()\-\s]{5,25}$/;
+
+const fail = (status: number, message: string) => NextResponse.json({ message }, { status });
+
+export async function POST(request: Request) {
+  // Only accept posts from this site's own pages
+  const origin = request.headers.get("origin");
+  const host = request.headers.get("host");
+  if (origin && host && new URL(origin).host !== host) return fail(403, "Forbidden");
+
+  if (!request.headers.get("content-type")?.includes("application/json")) {
+    return fail(415, "Unsupported content type");
+  }
+
+  const raw = await request.text();
+  if (raw.length > MAX_BODY_BYTES) return fail(413, "Message too long");
+
+  let body: Record<string, unknown>;
+  try {
+    body = JSON.parse(raw);
+  } catch {
+    return fail(400, "Invalid request");
+  }
+
+  // Bots: filled the hidden field or sent impossibly fast. Pretend it worked.
+  const elapsed = typeof body.elapsed === "number" ? body.elapsed : 0;
+  if (line(body.company, 100) || (elapsed > 0 && elapsed < MIN_FILL_MS)) {
+    return NextResponse.json({ message: "Email sent successfully" });
+  }
+
+  if (tooManyRequests(clientIp(request))) {
+    return fail(429, "Too many messages, please try again later");
+  }
+
+  const name = line(body.name, 60);
+  const lastName = line(body.lastName, 60);
+  const email = line(body.email, 200);
+  const phone = line(body.phone, 25);
+  const message = typeof body.message === "string" ? body.message.trim().slice(0, 5000) : "";
+
+  if (
+    name.length < 1 ||
+    lastName.length < 1 ||
+    !EMAIL_RE.test(email) ||
+    (phone && !PHONE_RE.test(phone)) ||
+    message.length < 5
+  ) {
+    return fail(400, "Please check the form and try again");
+  }
+
+  const user = process.env.GMAIL_USER;
+  const pass = process.env.GMAIL_PASS;
+  if (!user || !pass) {
+    console.error("Contact form: GMAIL_USER or GMAIL_PASS is not set");
+    return fail(500, "Email is not set up");
+  }
+
+  const transporter = nodemailer.createTransport({ service: "gmail", auth: { user, pass } });
+
+  try {
+    await transporter.sendMail({
+      // Send from my own account (Gmail rejects or rewrites other senders); reply goes to the visitor
+      from: { name: "Portfolio contact form", address: user },
+      to: user,
+      replyTo: { name: `${name} ${lastName}`, address: email },
+      subject: `New contact request from ${name} ${lastName}`,
+      text: `Name: ${name} ${lastName}\nEmail: ${email}\nPhone: ${phone || "-"}\n\nMessage:\n${message}`,
+    });
+    return NextResponse.json({ message: "Email sent successfully" });
+  } catch (error) {
+    console.error("Error sending email:", error);
+    return fail(502, "Failed to send email");
+  }
+}
