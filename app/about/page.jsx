@@ -72,11 +72,11 @@ export default function About() {
 
         <div className="mt-7 flex flex-wrap gap-2">
           <Link href="/contact" className="pill pill-dark pill-lg">
-            Start a project
+            Get in touch
           </Link>
-          <a href={PERSON.cvPath} download className="pill pill-soft pill-lg">
-            Download CV
-          </a>
+          <Link href="/cv" className="pill pill-soft pill-lg">
+            View CV
+          </Link>
         </div>
       </section>
 

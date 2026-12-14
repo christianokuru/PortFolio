@@ -79,9 +79,9 @@ export default function Home() {
           <Link href="/projects" className="pill pill-dark pill-lg">
             See my work
           </Link>
-          <a href={PERSON.cvPath} download className="pill pill-soft pill-lg">
-            Download CV
-          </a>
+          <Link href="/cv" className="pill pill-soft pill-lg">
+            View CV
+          </Link>
         </div>
       </section>
 

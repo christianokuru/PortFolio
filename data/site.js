@@ -22,6 +22,7 @@ export const PERSON = {
 export const NAV = [
   { name: "Work", href: "/projects" },
   { name: "About", href: "/about" },
+  { name: "CV", href: "/cv" },
   { name: "Contact", href: "/contact" },
 ];
 

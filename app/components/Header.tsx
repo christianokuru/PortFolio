@@ -139,9 +139,9 @@ export default function Header() {
             <Link href="/contact" className="pill pill-dark pill-lg">
               Get in touch
             </Link>
-            <a href={PERSON.cvPath} download className="pill pill-soft pill-lg">
-              Download CV
-            </a>
+            <Link href="/cv" className="pill pill-soft pill-lg">
+              View CV
+            </Link>
           </div>
           <div className="mt-6 flex flex-wrap gap-x-4 gap-y-2 t-small text-quiet">
             {SOCIALS.map((s) => (

@@ -54,9 +54,9 @@ export default function Footer() {
         <p className="t-small text-center">
           Based in Lagos. Open to remote roles and freelance work.
         </p>
-        <a href={PERSON.cvPath} download className="pill pill-line">
-          Download CV <span aria-hidden="true">+</span>
-        </a>
+        <Link href="/cv" className="pill pill-line">
+          View CV <span aria-hidden="true">+</span>
+        </Link>
       </div>
     </footer>
   );
