@@ -48,7 +48,9 @@ export function contactEmail(d: ContactMessage) {
   const site = SITE_URL.replace(/^https?:\/\//, "");
   const tel = d.phone.replace(/[^\d+]/g, "");
   const wa = d.phone.replace(/\D/g, "").replace(/^0/, "234");
-  const replyHref = `mailto:${encodeURIComponent(d.email)}?subject=${encodeURIComponent("Re: your message")}`;
+  // Keep the address as-is: Gmail leaves "To" empty if the @ is encoded as %40.
+  // Safe because the route only accepts plain addresses (no spaces, ?, & or #).
+  const replyHref = `mailto:${d.email}?subject=${encodeURIComponent("Re: your message on my portfolio")}`;
 
   const html = `<!DOCTYPE html>
 <html lang="en">

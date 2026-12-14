@@ -44,7 +44,8 @@ function clientIp(request: Request) {
 const line = (v: unknown, max: number) =>
   typeof v === "string" ? v.replace(/[\r\n]+/g, " ").trim().slice(0, max) : "";
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+// Plain addresses only, so they are safe to use in mailto links and headers
+const EMAIL_RE = /^[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 const PHONE_RE = /^[0-9+()\-\s]{5,25}$/;
 
 const fail = (status: number, message: string) => NextResponse.json({ message }, { status });
