@@ -5,6 +5,8 @@ import { CORE_STACK, EDUCATION, EXPERIENCE, FAQ, PERSON } from "@/data/site";
 import Tag from "./components/Tag";
 import ProjectRow from "./components/ProjectRow";
 import Faq from "./components/Faq";
+import AiWorkflow from "./components/AiWorkflow";
+import { AI_TOOLS } from "@/data/ai";
 
 // Collage tiles: unequal widths and heights, bottom-aligned like prints on a table
 const COLLAGE = [
@@ -18,6 +20,8 @@ const COLLAGE = [
   { id: 17, w: "w-[260px] lg:w-[430px]", h: "h-[150px] lg:h-[240px]" },
 ];
 
+// Names link to their case study on /projects. A name with no project (BernodeHub) stays plain text.
+// TODO: BernodeHub has no live link or repo yet; add a project to data/projects.js to link it.
 const PROOF = ["Evéra", "Ringler", "Melaré", "Perferm", "Ochre", "BernodeHub", "Oats Collection", "Massive Barbeque"];
 
 const PROMISES = [
@@ -48,6 +52,7 @@ const REASONS = [
 ];
 
 const byId = (id) => projects.find((p) => p.id === id);
+const byTitle = (title) => projects.find((p) => p.title === title);
 
 export default function Home() {
   const featured = [14, 15, 16, 17, 13, 12].map(byId).filter(Boolean);
@@ -71,6 +76,12 @@ export default function Home() {
 
         <div className="mt-5 flex flex-wrap gap-1.5 lg:mt-6">
           {CORE_STACK.map((t) => (
+            <Tag key={t} label={t} />
+          ))}
+        </div>
+        <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+          <span className="t-small mr-1 text-quiet">Built with</span>
+          {AI_TOOLS.map((t) => (
             <Tag key={t} label={t} />
           ))}
         </div>
@@ -120,18 +131,31 @@ export default function Home() {
           10+ websites shipped for stores, startups and creative brands.
         </p>
         <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 lg:mt-8 lg:gap-x-16">
-          {PROOF.map((name, i) => (
-            <li
-              key={name}
-              className={`text-quiet ${
-                i % 2
-                  ? "font-sans text-[15px] font-medium tracking-[-0.02em] lg:text-[22px]"
-                  : "font-serif text-[19px] italic lg:text-[28px]"
-              }`}
-            >
-              {name}
-            </li>
-          ))}
+          {PROOF.map((name, i) => {
+            const p = byTitle(name);
+            return (
+              <li
+                key={name}
+                className={`text-quiet ${
+                  i % 2
+                    ? "font-sans text-[15px] font-medium tracking-[-0.02em] lg:text-[22px]"
+                    : "font-serif text-[19px] italic lg:text-[28px]"
+                }`}
+              >
+                {p ? (
+                  <Link
+                    href={`/projects#project-${p.id}`}
+                    title={p.summary}
+                    className="transition-colors hover:text-ink"
+                  >
+                    {name}
+                  </Link>
+                ) : (
+                  name
+                )}
+              </li>
+            );
+          })}
         </ul>
       </section>
 
@@ -153,8 +177,11 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ---------- How I build with AI ---------- */}
+      <AiWorkflow />
+
       {/* ---------- Approach ---------- */}
-      <section className="wrap section">
+      <section className="wrap section pt-0 md:pt-0 lg:pt-0">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
             <ul className="mb-8 flex flex-wrap gap-2 lg:mb-10" aria-label="What you get">
@@ -197,7 +224,15 @@ export default function Home() {
               const p = byId(id);
               if (!p) return null;
               return (
-                <div key={id} className={`absolute bg-canvas p-1.5 lg:p-2 ${cls}`}>
+                <a
+                  key={id}
+                  href={p.links.live || p.links.code}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={p.summary}
+                  aria-label={`${p.title}: ${p.summary} (opens the live site)`}
+                  className={`absolute bg-canvas p-1.5 transition-transform duration-300 hover:-translate-y-1 lg:p-2 ${cls}`}
+                >
                   <Image
                     src={p.image}
                     alt={`${p.title} website`}
@@ -206,8 +241,8 @@ export default function Home() {
                     sizes="(min-width: 1024px) 400px, 60vw"
                     className="h-auto w-full"
                   />
-                  <p className="mt-1.5 text-[10px] text-quiet lg:text-xs">{p.title}</p>
-                </div>
+                  <p className="mt-1.5 text-[10px] text-quiet lg:text-xs">{p.title} ↗</p>
+                </a>
               );
             })}
           </div>

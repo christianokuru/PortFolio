@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { EDUCATION, EXPERIENCE, PERSON, SKILLS } from "@/data/site";
 import Tag from "../components/Tag";
+import AiWorkflow from "../components/AiWorkflow";
+import { AI_TOOLS } from "@/data/ai";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -80,7 +82,9 @@ export default function About() {
         </div>
       </section>
 
-      <section className="wrap section">
+      <AiWorkflow />
+
+      <section className="wrap section pt-0 md:pt-0 lg:pt-0">
         <div className="grid gap-14 lg:grid-cols-2 lg:gap-16">
           <div className="space-y-12">
             <Rows title="Experience" items={EXPERIENCE} />
@@ -90,6 +94,15 @@ export default function About() {
               <h2 className="t-small text-quiet">Skills</h2>
               <div className="mt-4 flex flex-wrap gap-1.5">
                 {SKILLS.map((s) => (
+                  <Tag key={s} label={s} />
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h2 className="t-small text-quiet">AI tools</h2>
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {AI_TOOLS.map((s) => (
                   <Tag key={s} label={s} />
                 ))}
               </div>

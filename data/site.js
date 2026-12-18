@@ -60,6 +60,14 @@ export const TECH_DOTS = {
   "Better Auth": "#111111",
   "Drizzle ORM": "#c5f74f",
   Neon: "#00e599",
+  "Nuxt UI": "#00dc82",
+  // AI tools and testing
+  "Claude Code": "#d97757",
+  Cursor: "#000000",
+  Copilot: "#8957e5",
+  Vitest: "#6e9f18",
+  Playwright: "#2ead33",
+  Lighthouse: "#f44b21",
 };
 
 export const CORE_STACK = ["Next.js", "React", "Vue.js", "Nuxt.js", "TypeScript", "PostgreSQL", "Better Auth", "Paystack", "Tailwind CSS"];
