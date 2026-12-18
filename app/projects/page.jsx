@@ -47,6 +47,10 @@ export default function Projects() {
         Online stores, brand sites and landing pages — built mobile first with React,
         Next.js, Vue and Nuxt.
       </p>
+      <p className="t-small mt-3 max-w-[52ch] text-quiet">
+        Scores: Lighthouse mobile, median of 3 runs (Dec 2026). Load time is when the main
+        content appears on a slow 4G phone.
+      </p>
 
       <div className="mt-6 lg:mt-10">
         {projects.map((project, i) => (

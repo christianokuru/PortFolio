@@ -1,6 +1,8 @@
 // Each project: links.live (live site), links.code (GitHub repo) and summary (one line).
 // Leave a link out if there isn't one; the buttons hide themselves.
 // metrics: null = not measured yet (shown as TODO in dev, hidden on the live site).
+// lighthouseMobile / loadTime: Lighthouse 12 mobile preset, median of 3 runs, 18 Dec 2026.
+// loadTime is Largest Contentful Paint (when the main content shows) on simulated slow 4G.
 export const projects = [
   {
     id: 14,
@@ -18,8 +20,8 @@ export const projects = [
     category: "Restaurant Ordering & E-commerce",
     summary: "Online BBQ ordering with Paystack, live order tracking and an owner dashboard.",
     metrics: {
-      lighthouseMobile: null, // TODO: Lighthouse mobile performance score (0–100)
-      loadTime: null, // TODO: e.g. "1.2s" (largest contentful paint on mobile)
+      lighthouseMobile: 92,
+      loadTime: "3.3s",
       testCoverage: null, // TODO: e.g. "82%" (from vitest --coverage)
       aiTimeSaved: null, // TODO: e.g. "about 40%"
     },
@@ -31,7 +33,7 @@ export const projects = [
     height: 1800,
     title: "Evéra",
     description:
-      "A skincare store for melanin-rich skin. Shop by skin concern, take a skin quiz and buy routine sets with Paystack checkout in naira. Customer accounts with Better Auth, data in Neon Postgres through Drizzle ORM and order emails through Resend, deployed on Cloudflare Workers. Lighthouse mobile performance: 99.",
+      "A skincare store for melanin-rich skin. Shop by skin concern, take a skin quiz and buy routine sets with Paystack checkout in naira. Customer accounts with Better Auth, data in Neon Postgres through Drizzle ORM and order emails through Resend, deployed on Cloudflare Workers.",
     links: {
       live: "https://evera.okuruchristian.workers.dev/",
       code: "https://github.com/christianokuru/Evera",
@@ -40,8 +42,8 @@ export const projects = [
     category: "Full-Stack Skincare E-commerce",
     summary: "Skincare store for melanin-rich skin, with a skin quiz and Paystack checkout.",
     metrics: {
-      lighthouseMobile: 99,
-      loadTime: null, // TODO: e.g. "1.2s" (largest contentful paint on mobile)
+      lighthouseMobile: 91,
+      loadTime: "3.0s",
       testCoverage: null, // TODO: e.g. "82%" (from vitest --coverage)
       aiTimeSaved: null, // TODO: e.g. "about 40%"
     },
@@ -53,7 +55,7 @@ export const projects = [
     height: 1800,
     title: "Ringler",
     description:
-      "An engagement ring store for lab-grown diamonds, with a ring builder for metal, stone size and ring size. Built in Nuxt with Nuxt UI, customer accounts with Better Auth and data in Neon Postgres through Drizzle ORM, deployed on Cloudflare Workers. Lighthouse mobile performance: 96.",
+      "An engagement ring store for lab-grown diamonds, with a ring builder for metal, stone size and ring size. Built in Nuxt with Nuxt UI, customer accounts with Better Auth and data in Neon Postgres through Drizzle ORM, deployed on Cloudflare Workers.",
     links: {
       live: "https://ringler.okuruchristian.workers.dev/",
       code: "https://github.com/christianokuru/Rangler",
@@ -62,8 +64,8 @@ export const projects = [
     category: "Full-Stack Jewellery E-commerce",
     summary: "Lab-grown diamond ring store with a step-by-step ring builder.",
     metrics: {
-      lighthouseMobile: 96,
-      loadTime: null, // TODO: e.g. "1.2s" (largest contentful paint on mobile)
+      lighthouseMobile: 92,
+      loadTime: "3.3s",
       testCoverage: null, // TODO: e.g. "82%" (from vitest --coverage)
       aiTimeSaved: null, // TODO: e.g. "about 40%"
     },
@@ -75,7 +77,7 @@ export const projects = [
     height: 1800,
     title: "Melaré",
     description:
-      "A skincare store with a quiz that builds each shopper a routine, naira and dollar pricing, and checkout through Paystack or Flutterwave. Customer accounts with Better Auth and data in Neon Postgres through Drizzle ORM. Lighthouse mobile performance: 100.",
+      "A skincare store with a quiz that builds each shopper a routine, naira and dollar pricing, and checkout through Paystack or Flutterwave. Customer accounts with Better Auth and data in Neon Postgres through Drizzle ORM.",
     links: {
       live: "https://melare.vercel.app/",
       code: "https://github.com/christianokuru/Melare",
@@ -84,8 +86,8 @@ export const projects = [
     category: "Full-Stack Skincare E-commerce",
     summary: "Skincare store with a routine quiz and Paystack or Flutterwave checkout.",
     metrics: {
-      lighthouseMobile: 100,
-      loadTime: null, // TODO: e.g. "1.2s" (largest contentful paint on mobile)
+      lighthouseMobile: 93,
+      loadTime: "2.9s",
       testCoverage: null, // TODO: e.g. "82%" (from vitest --coverage)
       aiTimeSaved: null, // TODO: e.g. "about 40%"
     },
@@ -106,8 +108,8 @@ export const projects = [
     category: "Luxury Perfume E-commerce",
     summary: "Luxury perfume store delivering across all 36 states of Nigeria.",
     metrics: {
-      lighthouseMobile: null, // TODO: Lighthouse mobile performance score (0–100)
-      loadTime: null, // TODO: e.g. "1.2s" (largest contentful paint on mobile)
+      lighthouseMobile: 94,
+      loadTime: "2.9s",
       testCoverage: null, // TODO: e.g. "82%" (from vitest --coverage)
       aiTimeSaved: null, // TODO: e.g. "about 40%"
     },
@@ -128,8 +130,8 @@ export const projects = [
     category: "SaaS Landing Page",
     summary: "SaaS landing page for a studio back office, with an interactive proposal demo.",
     metrics: {
-      lighthouseMobile: null, // TODO: Lighthouse mobile performance score (0–100)
-      loadTime: null, // TODO: e.g. "1.2s" (largest contentful paint on mobile)
+      lighthouseMobile: 91,
+      loadTime: "3.2s",
       testCoverage: null, // TODO: e.g. "82%" (from vitest --coverage)
       aiTimeSaved: null, // TODO: e.g. "about 40%"
     },
@@ -148,8 +150,8 @@ export const projects = [
     category: "3D Product Visualization",
     summary: "Product site that shows photorealistic 3D models.",
     metrics: {
-      lighthouseMobile: null, // TODO: Lighthouse mobile performance score (0–100)
-      loadTime: null, // TODO: e.g. "1.2s" (largest contentful paint on mobile)
+      lighthouseMobile: 96,
+      loadTime: "2.4s",
       testCoverage: null, // TODO: e.g. "82%" (from vitest --coverage)
       aiTimeSaved: null, // TODO: e.g. "about 40%"
     },
@@ -168,7 +170,7 @@ export const projects = [
     category: "Skincare",
     summary: "Mobile-first Nuxt storefront for an oat-based skincare brand.",
     metrics: {
-      lighthouseMobile: null, // TODO: Lighthouse mobile performance score (0–100)
+      lighthouseMobile: null, // Measured 74 (load 26.3s) on 18 Dec 2026; hidden until the site is optimised
       loadTime: null, // TODO: e.g. "1.2s" (largest contentful paint on mobile)
       testCoverage: null, // TODO: e.g. "82%" (from vitest --coverage)
       aiTimeSaved: null, // TODO: e.g. "about 40%"
@@ -188,8 +190,8 @@ export const projects = [
     category: "Clothing E-commerce Store",
     summary: "Clothing store built with Nuxt from a Figma design.",
     metrics: {
-      lighthouseMobile: null, // TODO: Lighthouse mobile performance score (0–100)
-      loadTime: null, // TODO: e.g. "1.2s" (largest contentful paint on mobile)
+      lighthouseMobile: 92,
+      loadTime: "3.2s",
       testCoverage: null, // TODO: e.g. "82%" (from vitest --coverage)
       aiTimeSaved: null, // TODO: e.g. "about 40%"
     },
@@ -208,7 +210,7 @@ export const projects = [
     category: "Furniture E-commerce Store",
     summary: "Furniture store built in Vue from a Figma design.",
     metrics: {
-      lighthouseMobile: null, // TODO: Lighthouse mobile performance score (0–100)
+      lighthouseMobile: null, // Measured 75 (load 15.1s) on 18 Dec 2026; hidden until the site is optimised
       loadTime: null, // TODO: e.g. "1.2s" (largest contentful paint on mobile)
       testCoverage: null, // TODO: e.g. "82%" (from vitest --coverage)
       aiTimeSaved: null, // TODO: e.g. "about 40%"
@@ -228,8 +230,8 @@ export const projects = [
     category: "Cryptocurrency",
     summary: "Crypto landing page built in Vue from a Figma design.",
     metrics: {
-      lighthouseMobile: null, // TODO: Lighthouse mobile performance score (0–100)
-      loadTime: null, // TODO: e.g. "1.2s" (largest contentful paint on mobile)
+      lighthouseMobile: 91,
+      loadTime: "2.9s",
       testCoverage: null, // TODO: e.g. "82%" (from vitest --coverage)
       aiTimeSaved: null, // TODO: e.g. "about 40%"
     },
@@ -248,7 +250,7 @@ export const projects = [
     category: "Web Design",
     summary: "Mobile-first Next.js build of a UI/UX team’s design.",
     metrics: {
-      lighthouseMobile: null, // TODO: Lighthouse mobile performance score (0–100)
+      lighthouseMobile: null, // Measured 60 (load 16.7s) on 18 Dec 2026; hidden until the site is optimised
       loadTime: null, // TODO: e.g. "1.2s" (largest contentful paint on mobile)
       testCoverage: null, // TODO: e.g. "82%" (from vitest --coverage)
       aiTimeSaved: null, // TODO: e.g. "about 40%"
@@ -268,8 +270,8 @@ export const projects = [
     category: "Portfolio",
     summary: "This site: my work, skills and contact form.",
     metrics: {
-      lighthouseMobile: null, // TODO: Lighthouse mobile performance score (0–100)
-      loadTime: null, // TODO: e.g. "1.2s" (largest contentful paint on mobile)
+      lighthouseMobile: 99,
+      loadTime: "2.1s",
       testCoverage: null, // TODO: e.g. "82%" (from vitest --coverage)
       aiTimeSaved: null, // TODO: e.g. "about 40%"
     },
