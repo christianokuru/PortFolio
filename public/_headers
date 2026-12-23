@@ -1,0 +1,3 @@
+# Keep the preview address out of Google; only okuruchristian.dev should be indexed
+https://okuru-portfolio.okuruchristian.workers.dev/*
+  X-Robots-Tag: noindex

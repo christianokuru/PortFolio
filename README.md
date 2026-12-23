@@ -18,14 +18,34 @@ npm run typecheck
 | Path | What it holds |
 |---|---|
 | `shared/data/site.ts` | Contact details, nav, skills, experience, FAQ |
-| `shared/data/projects.ts` | Every project, in display order |
-| `shared/data/caseStudies.ts` | Full case studies (`/projects/<slug>`) |
+| `server/db/` | Database schema, migrations and starting content |
+| `server/services/` | Database queries for projects and leads |
 | `shared/schemas/` | Form rules used by both the browser and the API |
 | `app/` | Pages, components, styles |
-| `server/api/contact.post.ts` | Contact form: checks the message, then emails it with Resend |
+| `server/api/contact.post.ts` | Contact form: checks the message, saves it in Neon, emails it with Resend |
 
-**Add a project:** add an entry to `projects.ts` and its images to `public/projects/<slug>/`.
-**Hide one:** set `hidden: true`.
+## Database (Neon)
+
+- `projects`: read while the site is **built**, so pages stay static. After changing a row, redeploy to
+  publish it. Images go in `public/projects/<slug>/`; set `hidden = true` to take a project off the site.
+- `leads`: every contact form message. `emailed_at` is empty if the email failed.
+- The live Worker connects through Cloudflare **Hyperdrive**, as the limited `portfolio_app` role.
+
+```bash
+npm run db:generate   # after editing server/db/schema.ts
+npm run db:migrate    # apply migrations (needs the owner's DATABASE_URL)
+npm run db:seed       # add the starting projects to an empty database
+```
+
+## Deploy
+
+Cloudflare Workers Builds: build command `npm run build`, deploy command `npx wrangler deploy`.
+
+| Setting | Where | Value |
+|---|---|---|
+| `DATABASE_URL` | Build variables (secret) | Neon direct connection string, `portfolio_app` role |
+| `NUXT_RESEND_API_KEY` | Worker secrets | Resend key |
+| `NUXT_IP_HASH_SECRET` | Worker secrets | Any long random string |
 
 ## Images
 
@@ -35,4 +55,4 @@ npm run typecheck
 
 ## Secrets
 
-See `.env.example`. On Cloudflare: `npx wrangler secret put NUXT_RESEND_API_KEY`.
+Never commit them. `.env.example` lists every one.

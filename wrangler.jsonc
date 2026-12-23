@@ -6,5 +6,7 @@
   // Serve /projects directly instead of redirecting to /projects/
   "assets": { "html_handling": "drop-trailing-slash" },
   "observability": { "enabled": true }
+  // Hyperdrive (pooled connection to Neon). Until this is on, messages are emailed but not saved:
+  // "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "<Hyperdrive ID>" }]
   // At launch: "routes": [{ "pattern": "okuruchristian.dev", "custom_domain": true }]
 }

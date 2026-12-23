@@ -1,43 +1,12 @@
+import type { Project, ProjectImage } from "#shared/types/project";
 import { CASE_STUDIES } from "./caseStudies";
 
-// Single source for every project on the site, in display order.
-// To take a project off the site without deleting it, set hidden: true.
-// A project gets its own page at /projects/<slug> when it has an entry in caseStudies.ts.
-//
-// metrics: null = not measured, so it's left out.
-// lighthouseMobile / loadTime: Lighthouse 12 mobile preset, median of 3 runs, 18 Dec 2026.
-// loadTime is Largest Contentful Paint (when the main content shows) on simulated slow 4G.
+// Starting content for the projects table, in display order. `npm run db:seed` copies it into
+// Neon without touching rows that already exist: after that, Neon is the source of truth.
+// Also shown when no database is configured, so a fresh clone still runs.
+// Scores measured with Lighthouse 12 on 18 Dec 2026.
 
-export interface ProjectImage {
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-}
-
-export interface Metrics {
-  lighthouseMobile?: number | null;
-  loadTime?: string | null;
-  testCoverage?: string | null;
-  aiTimeSaved?: string | null;
-}
-
-export interface Project {
-  /** Kept from the old site so links like /projects#project-14 still work. */
-  id: number;
-  slug: string;
-  title: string;
-  category: string;
-  summary: string;
-  description: string;
-  links: { live?: string; code?: string };
-  stack: string[];
-  cover: ProjectImage;
-  metrics: Metrics;
-  /** A store built to show the work, not for a paying client. */
-  concept?: boolean;
-  hidden?: boolean;
-}
+type SeedProject = Omit<Project, "concept" | "hasCaseStudy"> & { concept?: boolean; hidden?: boolean };
 
 const cover = (slug: string, alt: string, width = 1600, height = 1000): ProjectImage => ({
   src: `/projects/${slug}/cover.webp`,
@@ -46,7 +15,7 @@ const cover = (slug: string, alt: string, width = 1600, height = 1000): ProjectI
   height,
 });
 
-const ALL_PROJECTS: Project[] = [
+const PROJECTS: SeedProject[] = [
   {
     id: 14,
     slug: "massive-barbeque",
@@ -266,11 +235,11 @@ const ALL_PROJECTS: Project[] = [
   },
 ];
 
-export const projects = ALL_PROJECTS.filter((p) => !p.hidden);
-
-export const projectById = (id: number) => projects.find((p) => p.id === id);
-export const projectBySlug = (slug: string) => projects.find((p) => p.slug === slug);
-
-/** Where a project's name or picture should lead: its case study, or its row on the Work page. */
-export const projectPath = (p: Project) =>
-  p.slug in CASE_STUDIES ? `/projects/${p.slug}` : `/projects#project-${p.id}`;
+/** Rows ready for the projects table. */
+export const projectSeed = PROJECTS.map((p, position) => ({
+  ...p,
+  position,
+  concept: p.concept ?? false,
+  hidden: p.hidden ?? false,
+  caseStudy: CASE_STUDIES[p.slug] ?? null,
+}));

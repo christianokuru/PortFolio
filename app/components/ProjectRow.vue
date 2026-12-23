@@ -1,7 +1,6 @@
 <!-- One project: title + tags, short description, then a raw, square-edged crop. -->
 <script setup lang="ts">
-import { CASE_STUDIES } from "#shared/data/caseStudies";
-import type { Project } from "#shared/data/projects";
+import type { Project } from "#shared/types/project";
 
 const props = withDefaults(defineProps<{ project: Project; index: number; heading?: "h2" | "h3" }>(), { heading: "h3" });
 
@@ -12,7 +11,7 @@ const LAYOUTS = [
   "md:ml-[10%] md:w-[74%] lg:ml-[30%] lg:w-[48%]",
 ];
 const crop = computed(() => LAYOUTS[props.index % LAYOUTS.length]);
-const caseStudy = computed(() => (props.project.slug in CASE_STUDIES ? `/projects/${props.project.slug}` : null));
+const caseStudy = computed(() => (props.project.hasCaseStudy ? `/projects/${props.project.slug}` : null));
 </script>
 
 <template>

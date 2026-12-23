@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Metrics } from "#shared/data/projects";
+import type { Metrics } from "#shared/types/project";
 
 const props = defineProps<{ metrics: Metrics }>();
 

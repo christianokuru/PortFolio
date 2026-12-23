@@ -114,6 +114,7 @@ export default defineNuxtConfig({
 
   // Server only. On Cloudflare set these as NUXT_RESEND_API_KEY, NUXT_RESEND_FROM, NUXT_CONTACT_EMAIL.
   runtimeConfig: {
+    ipHashSecret: "", // NUXT_IP_HASH_SECRET
     resendApiKey: "",
     resendFrom: "Portfolio <portfolio@mail.kylva.com>",
     contactEmail: "",
@@ -121,6 +122,8 @@ export default defineNuxtConfig({
 
   nitro: {
     preset: "cloudflare_module",
+    // Optional native driver that pg looks for; it can't run on Workers
+    alias: { "pg-native": "unenv/mock/empty" },
     cloudflare: { deployConfig: true, nodeCompat: true },
     prerender: { crawlLinks: true, routes: ["/"], failOnError: true },
   },

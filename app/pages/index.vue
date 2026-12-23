@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { AI_TOOLS } from "#shared/data/ai";
-import { projectById, projectPath, projects } from "#shared/data/projects";
 import { CORE_STACK, EDUCATION, EXPERIENCE, FAQ, PERSON } from "#shared/data/site";
 
 usePageMeta({ path: "/" });
+const projects = await useProjects();
 
 const pick = <T extends { id: number }>(items: T[]) =>
   items.flatMap((item) => {
-    const project = projectById(item.id);
+    const project = projects.find((p) => p.id === item.id);
     return project ? [{ ...item, project }] : []; // hidden projects drop out
   });
 

@@ -1,19 +1,14 @@
-<!-- Case study: one page per entry in shared/data/caseStudies.ts -->
+<!-- Case study: one page per project that has one -->
 <script setup lang="ts">
-import { CASE_STUDIES } from "#shared/data/caseStudies";
-import { projectBySlug, projects } from "#shared/data/projects";
 import { SITE_URL } from "#shared/data/site";
 
 const slug = String(useRoute().params.slug);
-const project = projectBySlug(slug);
-const study = Object.hasOwn(CASE_STUDIES, slug) ? CASE_STUDIES[slug] : undefined;
-
-if (!project || !study) {
-  throw createError({ statusCode: 404, statusMessage: "Project not found", fatal: true });
+const { data, error } = await useFetch(`/api/projects/${encodeURIComponent(slug)}`, { key: `project-${slug}` });
+if (!data.value) {
+  const statusCode = error.value?.statusCode ?? 404;
+  throw createError({ statusCode, statusMessage: statusCode === 404 ? "Project not found" : "Couldn't load project", fatal: true });
 }
-
-const withStudy = projects.filter((p) => p.slug in CASE_STUDIES);
-const next = withStudy[(withStudy.indexOf(project) + 1) % withStudy.length]!;
+const { project, study, next } = data.value;
 
 const path = `/projects/${slug}`;
 usePageMeta({
@@ -52,7 +47,7 @@ useJsonLd({
 </script>
 
 <template>
-  <article v-if="project && study" class="wrap pt-10 md:pt-16 lg:pt-20">
+  <article class="wrap pt-10 md:pt-16 lg:pt-20">
     <p class="t-small text-quiet">
       <NuxtLink to="/projects" class="underline-offset-4 hover:underline">Work</NuxtLink>
       · {{ project.category }}<template v-if="project.concept"> · Concept store</template>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { projectPath, projects } from "#shared/data/projects";
 import { SITE_URL } from "#shared/data/site";
+
+const projects = await useProjects();
 
 usePageMeta({
   title: "Work",

@@ -1,20 +1,7 @@
-import type { ProjectImage } from "./projects";
+import type { CaseStudy } from "#shared/types/project";
 
 // Full case studies, moved here from kylva.com. Keys match the project's slug in projects.ts.
 // Images live in /public/projects/<slug>/.
-
-export interface CaseStudy {
-  tagline: string;
-  /** Page title for search results; falls back to "<title>: <category> Case Study". */
-  seoTitle?: string;
-  metaDescription: string;
-  overview: string[];
-  features: string[];
-  gallery: ProjectImage[];
-  mobile: ProjectImage;
-  /** 1200x630 share card */
-  ogImage: string;
-}
 
 export const CASE_STUDIES: Record<string, CaseStudy> = {
   "evera-skincare": {
