@@ -64,7 +64,8 @@ export default defineNuxtConfig({
   // This only covers prerendered pages, so any page with <NuxtImg> must be prerendered.
   image: {
     provider: "ipxStatic",
-    quality: 75,
+    // Don't set quality or format here: a second setting puts "&" in the file path, and Cloudflare
+    // redirects those in a loop, which breaks every image on the live site (not locally).
     screens: { xs: 320, sm: 640, md: 768, lg: 1024, xl: 1280, "2xl": 1536 },
   },
 
