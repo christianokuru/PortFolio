@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "okuru-portfolio",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // Serve /projects directly instead of redirecting to /projects/
+  "assets": { "html_handling": "drop-trailing-slash" },
+  "observability": { "enabled": true }
+  // At launch: "routes": [{ "pattern": "okuruchristian.dev", "custom_domain": true }]
+}

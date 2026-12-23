@@ -1,0 +1,246 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Colours point at the variables below so light and dark themes can swap them */
+@theme inline {
+  --color-canvas: rgb(var(--c-canvas));
+  --color-ink: rgb(var(--c-ink));
+  --color-paper: rgb(var(--c-paper));
+  --color-quiet: rgb(var(--c-quiet));
+  --color-line: rgb(var(--c-line));
+  --color-avail: rgb(var(--c-avail));
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+}
+
+/*
+  Gallery-wall style.
+  White canvas, black ink, pale grey utility surfaces, one small green signal.
+  Mobile first: phone sizes are the defaults, larger screens scale up.
+*/
+
+@layer base {
+  /* Gallery palette */
+  :root {
+    --c-canvas: 255 255 255; /* page */
+    --c-ink: 0 0 0; /* text, dark buttons */
+    --c-paper: 246 246 246; /* pills, tags, inputs */
+    --c-quiet: 135 135 135; /* muted text */
+    --c-line: 230 230 230; /* hairlines */
+    --c-avail: 24 158 72; /* availability green */
+    color-scheme: light;
+  }
+
+  /* Dark: same gallery idea, inverted — a black wall with white type */
+  .dark {
+    --c-canvas: 10 10 10;
+    --c-ink: 245 245 245;
+    --c-paper: 26 26 26;
+    --c-quiet: 140 140 140;
+    --c-line: 38 38 38;
+    --c-avail: 52 199 107;
+    color-scheme: dark;
+  }
+
+  *,
+  ::before,
+  ::after {
+    @apply border-line;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  @media (min-width: 768px) {
+    body {
+      font-size: 15px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    body {
+      font-size: 16px;
+      line-height: 1.5;
+    }
+  }
+
+  ::selection {
+    background: rgb(var(--c-ink));
+    color: rgb(var(--c-canvas));
+  }
+
+  /* Smooth colour change when switching themes */
+  body,
+  header {
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* Lenis smooth scrolling */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis:not(.lenis-autoToggle).lenis-stopped {
+    overflow: clip;
+  }
+  .lenis [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+  .lenis.lenis-smooth iframe {
+    pointer-events: none;
+  }
+}
+
+@layer components {
+  /* ---------- Type ---------- */
+
+  /* Hero statement: 40px phone → 80px desktop */
+  .t-hero {
+    @apply font-serif font-light text-[40px] leading-[0.95] tracking-[-0.035em];
+  }
+  @media (min-width: 768px) {
+    .t-hero {
+      @apply text-[60px];
+    }
+  }
+  @media (min-width: 1024px) {
+    .t-hero {
+      @apply text-[80px] leading-[0.92] tracking-[-0.045em];
+    }
+  }
+
+  /* Section statement: 32px phone → 62px desktop */
+  .t-display {
+    @apply font-serif font-light text-[32px] leading-[1] tracking-[-0.03em];
+  }
+  @media (min-width: 768px) {
+    .t-display {
+      @apply text-[46px];
+    }
+  }
+  @media (min-width: 1024px) {
+    .t-display {
+      @apply text-[62px] leading-[0.98] tracking-[-0.04em];
+    }
+  }
+
+  /* Italic splice for one word or phrase */
+  .t-italic {
+    @apply font-serif italic font-light;
+  }
+
+  /* Sans word inside a serif line (the "blunt" contrast) */
+  .t-sans-splice {
+    @apply font-sans font-normal tracking-[-0.04em];
+    font-size: 0.9em;
+  }
+
+  /* Supporting copy: kept small on phones so it never competes with headlines */
+  .t-body {
+    @apply text-[13px] leading-[1.55];
+  }
+  @media (min-width: 768px) {
+    .t-body {
+      @apply text-[15px];
+    }
+  }
+  @media (min-width: 1024px) {
+    .t-body {
+      @apply text-base leading-6;
+    }
+  }
+
+  .t-small {
+    @apply text-[11px] leading-[1.3];
+  }
+  @media (min-width: 768px) {
+    .t-small {
+      @apply text-[13px];
+    }
+  }
+
+  .t-title {
+    @apply text-[18px] leading-[1.3] tracking-[-0.01em];
+  }
+  @media (min-width: 1024px) {
+    .t-title {
+      @apply text-2xl leading-8;
+    }
+  }
+
+  /* ---------- Controls ---------- */
+
+  .pill {
+    @apply inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-[7px] text-[12px] leading-none transition-colors duration-200;
+  }
+  @media (min-width: 1024px) {
+    .pill {
+      @apply px-4 py-2 text-[13px];
+    }
+  }
+
+  .pill-dark {
+    @apply bg-ink text-canvas hover:bg-ink/80;
+  }
+
+  .pill-soft {
+    @apply bg-paper text-ink hover:bg-line;
+  }
+
+  .pill-line {
+    @apply border border-line bg-canvas text-ink hover:bg-paper;
+  }
+
+  /* Taller conversion pill used beside intro copy */
+  .pill-lg {
+    @apply px-4 py-2.5 text-[13px];
+  }
+  @media (min-width: 1024px) {
+    .pill-lg {
+      @apply py-3 text-sm leading-5;
+    }
+  }
+
+  .tag {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-paper px-2.5 py-1.5 text-[11px] leading-none text-ink;
+  }
+  @media (min-width: 1024px) {
+    .tag {
+      @apply px-3 py-2 text-[13px];
+    }
+  }
+
+  .dot {
+    @apply inline-block h-[6px] w-[6px] shrink-0 rounded-full;
+  }
+
+  /* ---------- Layout ---------- */
+
+  .wrap {
+    @apply mx-auto w-full max-w-[1440px] px-4 md:px-6 lg:px-8;
+  }
+
+  .section {
+    @apply py-16 md:py-24 lg:py-32;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
