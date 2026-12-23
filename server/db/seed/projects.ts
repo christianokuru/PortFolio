@@ -29,7 +29,7 @@ const PROJECTS: SeedProject[] = [
       code: "https://github.com/christianokuru/Mr-Massive-Barbeque",
     },
     stack: ["Next.js", "Tailwind", "PostgreSQL", "Paystack"],
-    cover: cover("massive-barbeque", "Massive Barbeque website", 1440, 900),
+    cover: cover("massive-barbeque", "Massive Barbeque homepage with the headline “Grilled to perfection. Served with love.” over a whole grilled fish", 1440, 900),
     metrics: { lighthouseMobile: 92, loadTime: "3.3s", testCoverage: null, aiTimeSaved: null },
   },
   {

@@ -44,7 +44,7 @@ useJsonLd({
     </p>
 
     <div class="mt-6 lg:mt-10">
-      <ProjectRow v-for="(project, i) in projects" :key="project.id" :project="project" :index="i" heading="h2" />
+      <ProjectRow v-for="(project, i) in projects" :key="project.id" :project="project" :index="i" :priority="i === 0" heading="h2" />
     </div>
 
     <div class="flex justify-center pt-6">

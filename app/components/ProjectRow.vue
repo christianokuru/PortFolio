@@ -1,8 +1,17 @@
-<!-- One project: title + tags, short description, then a raw, square-edged crop. -->
+<!-- One project: a raw, square-edged crop, then title + tags and a short description. -->
 <script setup lang="ts">
 import type { Project } from "#shared/types/project";
 
-const props = withDefaults(defineProps<{ project: Project; index: number; heading?: "h2" | "h3" }>(), { heading: "h3" });
+const props = withDefaults(
+  defineProps<{
+    project: Project;
+    index: number;
+    heading?: "h2" | "h3";
+    /** Load the picture straight away: only for a row near the top of the page. */
+    priority?: boolean;
+  }>(),
+  { heading: "h3" },
+);
 
 // Alternate the crop width and side so the gallery feels hand-placed, not gridded
 const LAYOUTS = [
@@ -16,7 +25,25 @@ const caseStudy = computed(() => (props.project.hasCaseStudy ? `/projects/${prop
 
 <template>
   <article :id="`project-${project.id}`" class="scroll-mt-24 py-10 md:py-14 lg:py-16">
-    <div class="grid gap-4 lg:grid-cols-12 lg:gap-8">
+    <NuxtLink
+      :to="caseStudy ?? project.links.live ?? project.links.code"
+      :target="caseStudy ? undefined : '_blank'"
+      class="group block overflow-hidden bg-paper"
+      :class="crop"
+      :aria-label="caseStudy ? `${project.title} case study` : `Open ${project.title}`"
+    >
+      <NuxtImg
+        :src="project.cover.src"
+        :alt="project.cover.alt"
+        :width="project.cover.width"
+        :height="project.cover.height"
+        sizes="xs:100vw sm:100vw md:78vw lg:52vw xl:750px"
+        :loading="priority ? 'eager' : 'lazy'"
+        class="h-auto w-full transition-transform duration-700 group-hover:scale-[1.015]"
+      />
+    </NuxtLink>
+
+    <div class="mt-6 grid gap-4 lg:grid-cols-12 md:mt-8 lg:mt-10 lg:gap-8">
       <div class="lg:col-span-5">
         <p class="t-small text-quiet">[{{ String(index + 1).padStart(2, "0") }}] · {{ project.category }}</p>
         <component :is="heading" class="t-title mt-2">
@@ -50,23 +77,5 @@ const caseStudy = computed(() => (props.project.hasCaseStudy ? `/projects/${prop
     </div>
 
     <MetricsRow :metrics="project.metrics" />
-
-    <NuxtLink
-      :to="caseStudy ?? project.links.live ?? project.links.code"
-      :target="caseStudy ? undefined : '_blank'"
-      class="group mt-6 block overflow-hidden bg-paper md:mt-8 lg:mt-10"
-      :class="crop"
-      :aria-label="caseStudy ? `${project.title} case study` : `Open ${project.title}`"
-    >
-      <NuxtImg
-        :src="project.cover.src"
-        :alt="project.cover.alt"
-        :width="project.cover.width"
-        :height="project.cover.height"
-        sizes="xs:100vw sm:100vw md:78vw lg:52vw xl:750px"
-        loading="lazy"
-        class="h-auto w-full transition-transform duration-700 group-hover:scale-[1.015]"
-      />
-    </NuxtLink>
   </article>
 </template>

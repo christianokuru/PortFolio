@@ -1,9 +1,38 @@
 import type { CaseStudy } from "#shared/types/project";
 
-// Full case studies, moved here from kylva.com. Keys match the project's slug in projects.ts.
+// Full case studies. Keys match the project's slug in projects.ts.
 // Images live in /public/projects/<slug>/.
 
 export const CASE_STUDIES: Record<string, CaseStudy> = {
+  "massive-barbeque": {
+    tagline: "Online ordering for a Lagos BBQ kitchen, tracked live from the grill to the door.",
+    seoTitle: "Massive Barbeque: Restaurant Ordering Website (Lagos)",
+    metaDescription:
+      "Massive Barbeque case study: a restaurant ordering website in Lagos with Paystack checkout, live order tracking, phone alerts and an owner dashboard.",
+    overview: [
+      "Massive Barbeque grills whole catfish, croaker, chicken and turkey to order in Lagos, for delivery or pickup. Food isn’t like other products: there is only so much the grill can cook in a day, delivery depends on the area, and a hungry customer wants to know where their order is. The store is built around those three things.",
+      "Customers can order by occasion, from a solo lunch to an office party, or take a 60-second quiz that picks a plate for them. They choose a size, add sides and pay by card, bank transfer or USSD. After that, the order page updates by itself from confirmed to delivered, and they can turn on phone alerts for that order.",
+      "The hard part is behind the scenes. Portions are held the moment someone checks out, so two people can’t buy the last catfish, and they go back on sale if payment doesn’t arrive within the hour. Every payment is confirmed with Paystack directly, and the amount must match exactly before an order reaches the kitchen. Automated tests cover these rules, along with the main customer journeys on phone and desktop.",
+    ],
+    features: [
+      "Shop by occasion: solo lunch, date night, family table, party and office",
+      "“Find your plate” quiz based on group size, spice level and budget",
+      "Combos that show the saving, and sides to complete the meal",
+      "Paystack checkout by card, bank transfer or USSD, with fees and delivery times for each Lagos area",
+      "Live order tracking with phone alerts, for guests too",
+      "Daily portion counts, so the kitchen never sells more than it can grill",
+      "Coupons, referral rewards, abandoned-bag emails and “back on the grill” alerts",
+      "Owner dashboard for orders, stock, combos, coupons and reviews, with a phone alert for every new paid order",
+      "A Regulars page showing who keeps coming back and what they order",
+    ],
+    gallery: [
+      { src: "/projects/massive-barbeque/shot-2.webp", alt: "Massive Barbeque shop by occasion: solo lunch, date night, family table, and party and office", width: 1600, height: 1000 },
+      { src: "/projects/massive-barbeque/shot-3.webp", alt: "Massive Barbeque catfish page with three sizes, naira prices and sides to complete the meal", width: 1600, height: 1000 },
+      { src: "/projects/massive-barbeque/shot-4.webp", alt: "Massive Barbeque “Find your plate” quiz asking who the customer is feeding", width: 1600, height: 1000 },
+    ],
+    mobile: { src: "/projects/massive-barbeque/mobile.webp", alt: "Massive Barbeque homepage on a phone", width: 600, height: 1022 },
+    ogImage: "/projects/massive-barbeque/og.jpg",
+  },
   "evera-skincare": {
     tagline: "A luxury skincare website for melanin-rich skin, made for shoppers across Nigeria.",
     seoTitle: "Evéra: Luxury Skincare E-Commerce Website (Nigeria)",
