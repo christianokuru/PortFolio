@@ -3,9 +3,14 @@ import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import type { H3Event } from "h3";
 import { Client } from "pg";
 
-/** On Cloudflare: Hyperdrive. While building or in dev: DATABASE_URL, straight to Neon. */
-const connectionString = (event: H3Event): string | undefined =>
-  event.context.cloudflare?.env?.HYPERDRIVE?.connectionString || process.env.DATABASE_URL || undefined;
+/**
+ * On Cloudflare: Hyperdrive, or the DATABASE_URL secret until Hyperdrive is connected.
+ * While building or in dev: DATABASE_URL, straight to Neon.
+ */
+function connectionString(event: H3Event): string | undefined {
+  const env = event.context.cloudflare?.env;
+  return env?.HYPERDRIVE?.connectionString || env?.DATABASE_URL || process.env.DATABASE_URL || undefined;
+}
 
 export const hasDb = (event: H3Event) => !!connectionString(event);
 
