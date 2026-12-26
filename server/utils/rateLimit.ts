@@ -1,5 +1,5 @@
 // Best effort: counts live in one Worker instance's memory, so this stops simple floods only.
-// Moves to Neon in phase 2.
+// The lasting limit is the count of saved rows in Neon.
 const hits = new Map<string, number[]>();
 
 /** Records a hit and says whether this key has gone over the limit. */

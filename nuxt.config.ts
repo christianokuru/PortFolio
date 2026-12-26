@@ -126,7 +126,7 @@ export default defineNuxtConfig({
     // Optional native driver that pg looks for; it can't run on Workers
     alias: { "pg-native": "unenv/mock/empty" },
     cloudflare: { deployConfig: true, nodeCompat: true },
-    prerender: { crawlLinks: true, routes: ["/"], failOnError: true },
+    prerender: { crawlLinks: true, routes: ["/", "/demo"], failOnError: true },
   },
 
   $production: {

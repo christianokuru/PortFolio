@@ -13,12 +13,14 @@ export const PERSON = {
   email: "okuruchristian@gmail.com",
   phone: "+234 905 995 2426",
   phoneHref: "tel:+2349059952426",
+  whatsapp: "https://wa.me/2349059952426",
   location: "Lagos, Nigeria",
   cvPath: "/FRONTEND - OKURU CHRISTIAN.pdf",
 };
 
 export const NAV = [
   { name: "Work", href: "/projects" },
+  { name: "Store demo", href: "/demo" },
   { name: "About", href: "/about" },
   { name: "CV", href: "/cv" },
   { name: "Contact", href: "/contact" },
@@ -29,7 +31,7 @@ export const SOCIALS = [
   { name: "LinkedIn", href: "https://www.linkedin.com/in/christian-okuru-a883403a5" },
   { name: "X", href: "https://x.com/Dev_Chrisss" },
   { name: "Telegram", href: "https://t.me/Bitter_noodles" },
-  { name: "WhatsApp", href: "https://wa.me/2349059952426" },
+  { name: "WhatsApp", href: PERSON.whatsapp },
 ];
 
 // Small dot colour for each technology tag (the only colour in the UI besides green)

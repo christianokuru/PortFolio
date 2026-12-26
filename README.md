@@ -51,6 +51,7 @@ Cloudflare Workers Builds: build command `npm run build`, deploy command `npx wr
 
 - Always `<NuxtImg>` with `width`, `height` and every breakpoint in `sizes`
   (`xs:100vw sm:100vw md:50vw ...`). A bare `sizes="100vw"` gives a broken srcset.
+- `/demo` lets a visitor see their name on a sample shop. Link to a design with `/demo?name=Tola+Skin&color=pink` (colours: `shared/utils/brand.ts`, or any hex).
 - Never pass `quality` or `format`: they put `&` in the path, which breaks on Cloudflare.
 - Images are resized during the build, so any page that shows one must be prerendered.
 

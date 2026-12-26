@@ -1,7 +1,7 @@
 /** Sends one email through Resend. Throws if Resend refuses it. */
 export async function sendEmail(
   apiKey: string,
-  mail: { from: string; to: string; replyTo: string; subject: string; html: string; text: string },
+  mail: { from: string; to: string; replyTo?: string; subject: string; html: string; text: string },
 ) {
   const { replyTo, ...rest } = mail;
   const res = await fetch("https://api.resend.com/emails", {

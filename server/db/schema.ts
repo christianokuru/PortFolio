@@ -46,3 +46,17 @@ export const leads = pgTable(
   },
   (t) => [index("leads_ip_hash_created_at_idx").on(t.ipHash, t.createdAt), index("leads_created_at_idx").on(t.createdAt)],
 );
+
+/** Someone tapped "I want this store" on /demo. */
+export const demoRequests = pgTable(
+  "demo_requests",
+  {
+    id: uuid().primaryKey().default(sql`gen_random_uuid()`),
+    name: text().notNull(),
+    color: text().notNull(),
+    style: text().notNull(),
+    ipHash: text("ip_hash"),
+    createdAt,
+  },
+  (t) => [index("demo_requests_ip_hash_created_at_idx").on(t.ipHash, t.createdAt)],
+);

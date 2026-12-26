@@ -2,6 +2,7 @@
 // Table layout with inline styles so it renders well in Gmail, Outlook and Apple Mail.
 import { SITE_URL } from "#shared/data/site";
 import type { ContactMessage } from "#shared/schemas/contact";
+import { escapeHtml as esc } from "./escapeHtml";
 
 const C = {
   ink: "#111111",
@@ -14,15 +15,6 @@ const C = {
 };
 const SERIF = "Georgia, 'Times New Roman', serif";
 const SANS = "-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif";
-
-/** Make visitor text safe to put inside HTML. */
-const esc = (v: string) =>
-  v
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
 
 const row = (label: string, value: string) => `
   <tr>
