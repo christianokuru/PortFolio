@@ -8,8 +8,9 @@ import { CASE_STUDIES } from "./caseStudies";
 
 type SeedProject = Omit<Project, "concept" | "hasCaseStudy"> & { concept?: boolean; hidden?: boolean };
 
-const cover = (slug: string, alt: string, width = 1600, height = 1000): ProjectImage => ({
-  src: `/projects/${slug}/cover.webp`,
+// Images are cached for 30 days: give a replaced picture a new file name (cover-v2.webp)
+const cover = (slug: string, alt: string, width = 1600, height = 1000, file = "cover.webp"): ProjectImage => ({
+  src: `/projects/${slug}/${file}`,
   alt,
   width,
   height,
@@ -29,7 +30,7 @@ const PROJECTS: SeedProject[] = [
       code: "https://github.com/christianokuru/Mr-Massive-Barbeque",
     },
     stack: ["Next.js", "Tailwind", "PostgreSQL", "Paystack"],
-    cover: cover("massive-barbeque", "Massive Barbeque homepage with the headline “Grilled to perfection. Served with love.” over a whole grilled fish", 1440, 900),
+    cover: cover("massive-barbeque", "Massive Barbeque homepage with the headline “Grilled to perfection. Served with love.” over grilled fish and chips", 1440, 900, "cover-v2.webp"),
     metrics: { lighthouseMobile: 92, loadTime: "3.3s", testCoverage: null, aiTimeSaved: null },
   },
   {
